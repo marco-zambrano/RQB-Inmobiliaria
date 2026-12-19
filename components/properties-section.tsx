@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { PropertyCard } from '@/components/property-card'
 import { PropertyFilters } from '@/components/property-filters'
 import { PropertyModal } from '@/components/property-modal'
@@ -32,6 +32,25 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
   }, [properties])
   const [currentPage, setCurrentPage] = useState(1)
   const propertiesPerPage = 6
+  const gridRef = useRef<HTMLDivElement>(null)
+  const scrollOnPageChange = useRef(false)
+
+  // Al cambiar de página, la nueva puede tener menos tarjetas y la sección se encoge:
+  // llevamos la vista al inicio de la lista para que no quede mirando el final.
+  const goToPage = (page: number) => {
+    const next = Math.min(Math.max(page, 1), totalPages)
+    if (next === currentPage) return
+    scrollOnPageChange.current = true
+    setCurrentPage(next)
+  }
+
+  // El scroll va después del render: si se hace antes, el cambio de altura lo cancela.
+  useEffect(() => {
+    if (!scrollOnPageChange.current) return
+    scrollOnPageChange.current = false
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    gridRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+  }, [currentPage])
 
   useEffect(() => {
     setCurrentPage(1)
@@ -85,7 +104,7 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
     <>
       <section id="properties" className="bg-background py-20 px-4">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-12 text-center font-[family-name:var(--font-playfair)] text-4xl font-bold tracking-tight md:text-5xl">
+          <h2 className="mb-12 text-center font-serif text-4xl font-semibold md:text-5xl">
             {'Propiedades Disponibles'}
           </h2>
 
@@ -93,7 +112,15 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
             onFiltersChange={setFilters}
           />
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {currentProperties.length === 0 && (
+            <p className="mt-16 text-center text-muted-foreground">
+              {initial.length === 0
+                ? 'Pronto publicaremos nuevas propiedades. Escríbenos por WhatsApp para conocer lo disponible.'
+                : 'No hay propiedades con estos filtros. Prueba ampliando el rango de precio o la ubicación.'}
+            </p>
+          )}
+
+          <div ref={gridRef} className="mt-12 grid scroll-mt-8 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {currentProperties.map((property) => (
               <PropertyCard
                 key={property.id}
@@ -109,7 +136,9 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
                 <PaginationContent>
                   <PaginationItem>
                     <PaginationPrevious
-                      onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                      href="#properties"
+                      aria-label="Página anterior"
+                      onClick={(e) => { e.preventDefault(); goToPage(currentPage - 1) }}
                       className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
                     >
                       Anterior
@@ -118,7 +147,9 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                     <PaginationItem key={page}>
                       <PaginationLink
-                        onClick={() => setCurrentPage(page)}
+                        href="#properties"
+                        aria-label={`Página ${page}`}
+                        onClick={(e) => { e.preventDefault(); goToPage(page) }}
                         isActive={currentPage === page}
                         className="cursor-pointer"
                       >
@@ -128,7 +159,9 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
                   ))}
                   <PaginationItem>
                     <PaginationNext
-                      onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                      href="#properties"
+                      aria-label="Página siguiente"
+                      onClick={(e) => { e.preventDefault(); goToPage(currentPage + 1) }}
                       className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
                     >
                       Siguiente

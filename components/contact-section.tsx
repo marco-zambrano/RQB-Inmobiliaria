@@ -13,7 +13,7 @@ export function ContactSection() {
     <section id="contact" className="bg-secondary py-20 px-4">
       <div className="mx-auto max-w-5xl">
         <div className="text-center mb-14">
-          <h2 className="mb-4 font-[family-name:var(--font-playfair)] text-4xl font-bold tracking-tight md:text-5xl">
+          <h2 className="mb-4 font-serif text-4xl font-semibold md:text-5xl">
             {'Contáctanos'}
           </h2>
           <p className="text-balance text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -23,12 +23,12 @@ export function ContactSection() {
 
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="flex flex-col gap-4">
-            <Card className="border-2 transition-all hover:shadow-lg hover:scale-[1.02]">
+            <Card className="transition-shadow hover:shadow-md">
               <CardContent className="p-5 text-center">
                 <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary">
-                  <Phone className="h-6 w-6 text-primary-foreground" />
+                  <Phone className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
                 </div>
-                <h3 className="mb-1 font-semibold text-lg">{'WhatsApp'}</h3>
+                <h3 className="mb-1 text-xl font-semibold">{'WhatsApp'}</h3>
                 <p className="text-sm text-muted-foreground mb-3">{'+593 99 946 7091'}</p>
                 <Button asChild className="w-full" size="sm">
                   <a href="https://wa.me/593999467091" target="_blank" rel="noopener noreferrer">
@@ -38,12 +38,12 @@ export function ContactSection() {
               </CardContent>
             </Card>
 
-            <Card className="border-2 transition-all hover:shadow-lg hover:scale-[1.02]">
+            <Card className="transition-shadow hover:shadow-md">
               <CardContent className="p-5 text-center">
                 <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary">
-                  <Mail className="h-6 w-6 text-primary-foreground" />
+                  <Mail className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
                 </div>
-                <h3 className="mb-1 font-semibold text-lg">{'Email'}</h3>
+                <h3 className="mb-1 text-xl font-semibold">{'Email'}</h3>
                 <p className="text-sm text-muted-foreground mb-3">{'robinhood-64@hotmail.com'}</p>
                 <Button asChild className="w-full" size="sm" variant="outline">
                   <a href="mailto:robinhood-64@hotmail.com">
@@ -53,28 +53,28 @@ export function ContactSection() {
               </CardContent>
             </Card>
 
-            <Card className="border-2 transition-all hover:shadow-lg hover:scale-[1.02]">
+            <Card className="transition-shadow hover:shadow-md">
               <CardContent className="p-5 text-center">
                 <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary">
-                  <Clock className="h-6 w-6 text-primary-foreground" />
+                  <Clock className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
                 </div>
-                <h3 className="mb-1 font-semibold text-lg">{'Horario'}</h3>
+                <h3 className="mb-1 text-xl font-semibold">{'Horario'}</h3>
                 <p className="text-sm text-muted-foreground">{'Lun - Vie: 8:00 AM - 8:00 PM'}</p>
                 <p className="text-sm text-muted-foreground">{'Sábados: 9:00 AM - 8:00 PM'}</p>
               </CardContent>
             </Card>
           </div>
 
-          <Card className="bg-card/50 backdrop-blur w-fit mx-auto">
+          <Card className="w-fit mx-auto">
             <CardContent className="p-8 flex flex-col items-center justify-center text-center">
-              <Send className="mb-4 h-10 w-10 text-primary" />
-              <h3 className="mb-2 text-xl font-semibold">{'¿Listo para encontrar tu propiedad ideal?'}</h3>
+              <Send className="mb-4 h-9 w-9 text-primary" aria-hidden="true" />
+              <h3 className="mb-2 text-2xl font-semibold text-balance">{'¿Listo para encontrar tu propiedad ideal?'}</h3>
               <p className="mb-6 text-muted-foreground text-balance max-w-md">
                 {'Nuestro equipo de expertos está listo para asesorarte en cada paso del proceso'}
               </p>
 
               <Button asChild size="lg" className="mb-8 min-w-[220px]">
-                <a href="https://wa.me/+593999467091" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/593999467091" target="_blank" rel="noopener noreferrer">
                   {'Contactar por WhatsApp'}
                 </a>
               </Button>
@@ -94,7 +94,7 @@ export function ContactSection() {
                         className="gap-2"
                       >
                         <a href={social.href} target="_blank" rel="noopener noreferrer">
-                          <social.icon className="h-5 w-5" />
+                          <social.icon className="h-5 w-5" aria-hidden="true" />
                           {social.label}
                         </a>
                       </Button>

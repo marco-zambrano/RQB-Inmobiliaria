@@ -1,17 +1,23 @@
 import type { Metadata } from 'next'
+import { Fraunces, Manrope } from 'next/font/google'
 
 import './globals.css'
 import StructuredData from '@/components/structured-data'
 
-// const inter = Inter({ 
-//   subsets: ['latin'],
-//   variable: '--font-inter'
-// })
+// Manrope: grotesca humanista y sobria, cifras claras para precios y m².
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+})
 
-// const playfair = Playfair_Display({ 
-//   subsets: ['latin'],
-//   variable: '--font-playfair'
-// })
+// Fraunces: serif cálida de estilo editorial para títulos y precios.
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+  axes: ['opsz'],
+})
 
 export const metadata: Metadata = {
   title: {
@@ -89,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${manrope.variable} ${fraunces.variable}`}>
       <head>
         <link rel="icon" type="image/x-icon" href="https://xpznugqofelwvteosjny.supabase.co/storage/v1/object/sign/rqb-bucket/rqb-icon.ico?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8xNGFlM2ZmNy1jMDJkLTRmNzUtYWVhYS0wNTY3NzI3YTAxYzYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJycWItYnVja2V0L3JxYi1pY29uLmljbyIsImlhdCI6MTc3MjU5OTc0MCwiZXhwIjoxODM1NjcxNzQwfQ.XLwyq-QgJB7ZwTp1smO6D2D5MYnaSp7K-3HIa6uHw5g" />
         <StructuredData />

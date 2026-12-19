@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-4 text-center md:text-left">
           {/* Company Info */}
           <div>
-            <h3 className="mb-4  text-2xl font-bold">
+            <h3 className="mb-4 text-2xl font-semibold">
               {'RQB-593 Inmobiliaria'}
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -58,15 +58,17 @@ export function Footer() {
                 href="https://www.facebook.com/profile.php?id=100067704142172"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:bg-muted"
+                aria-label="Facebook de RQB-593"
+                className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Facebook className="h-5 w-5" />
+                <Facebook className="h-5 w-5" aria-hidden="true" />
               </a>
               <a
                 href="mailto:robinhood-64@hotmail.com"
-                className="flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:bg-muted"
+                aria-label="Enviar email a RQB-593"
+                className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Mail className="h-5 w-5" />
+                <Mail className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
           </div>

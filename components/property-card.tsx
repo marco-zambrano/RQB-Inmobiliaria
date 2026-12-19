@@ -15,7 +15,6 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [isHovered, setIsHovered] = useState(false)
 
   const incrementInterest = async (propertyId: string) => {
     try {
@@ -74,13 +73,11 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
 
   return (
     <Card 
-      className="group overflow-hidden transition-all hover:shadow-xl"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="group overflow-hidden transition-shadow duration-300 hover:shadow-md"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {/* type pill */}
-        <span className="absolute top-2 left-2 z-10 rounded-full bg-primary px-2 py-1 text-xs font-semibold text-white">
+        <span className="absolute top-3 left-3 z-10 rounded-full bg-primary/90 px-2.5 py-1 text-xs font-semibold text-primary-foreground">
           {typeLabel}
         </span>
         {imagesCount > 0 ? (
@@ -88,7 +85,7 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
             src={images[currentImageIndex]}
             alt={property.title ?? 'Propiedad'}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -98,23 +95,25 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
             </div>
           </div>
         )}
-        {isHovered && imagesCount > 1 && (
-          <div className="absolute inset-0 flex items-center justify-between px-2">
+        {imagesCount > 1 && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
             <Button
               size="icon"
               variant="secondary"
-              className="h-8 w-8 rounded-full opacity-90"
+              className="pointer-events-auto h-9 w-9 rounded-full opacity-90"
               onClick={prevImage}
+              aria-label="Imagen anterior"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </Button>
             <Button
               size="icon"
               variant="secondary"
-              className="h-8 w-8 rounded-full opacity-90"
+              className="pointer-events-auto h-9 w-9 rounded-full opacity-90"
               onClick={nextImage}
+              aria-label="Imagen siguiente"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         )}
@@ -134,8 +133,8 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
 
       <CardContent className="p-6">
         <div className="mb-3">
-          <p className="mb-1 font-[family-name:var(--font-playfair)] text-2xl font-semibold text-foreground">{property.title}</p>
-          <p className="mb-2 font-[family-name:var(--font-playfair)] text-3xl font-bold text-foreground">
+          <p className="mb-1 font-serif text-2xl font-medium leading-tight text-foreground">{property.title}</p>
+          <p className="mb-2 font-serif text-3xl font-semibold tabular-nums text-foreground">
             {formatPrice(property.price)}
           </p>
           <p className="text-sm text-muted-foreground">{`${property.address} - ${property.city}`}</p>
@@ -179,7 +178,7 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
             className="flex-1"
             asChild
           >
-            <a href={`https://wa.me/593999467091?text=Hola, me interesa la propiedad: ${property.title}`} target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title}`)}`} target="_blank" rel="noopener noreferrer">
               {'WhatsApp'}
             </a>
           </Button>

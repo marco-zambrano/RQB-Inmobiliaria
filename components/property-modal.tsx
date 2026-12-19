@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Property } from '@/types/property'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -18,6 +18,12 @@ interface PropertyModalProps {
 export function PropertyModal({ property, open, onOpenChange }: PropertyModalProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
+
+  // Volver a la primera imagen/video al abrir otra propiedad: el índice anterior puede no existir.
+  useEffect(() => {
+    setCurrentImageIndex(0)
+    setCurrentVideoIndex(0)
+  }, [property?.id])
 
   if (!property) return null
 
@@ -86,6 +92,7 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                     variant="secondary"
                     className="absolute left-4 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full"
                     onClick={prevImage}
+                    aria-label="Imagen anterior"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </Button>
@@ -94,6 +101,7 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                     variant="secondary"
                     className="absolute right-4 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full"
                     onClick={nextImage}
+                    aria-label="Imagen siguiente"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </Button>
@@ -102,6 +110,7 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                       <button
                         key={index}
                         onClick={() => setCurrentImageIndex(index)}
+                        aria-label={`Ver imagen ${index + 1}`}
                         className={`h-2 rounded-full transition-all ${
                           index === currentImageIndex ? 'bg-white w-8' : 'bg-white/50 w-2'
                         }`}
@@ -115,14 +124,14 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
             {/* Content */}
             <div className="p-8">
               <DialogHeader className="mb-6">
-                <DialogTitle className="font-[family-name:var(--font-playfair)] text-3xl">
+                <DialogTitle className="font-serif text-3xl font-medium leading-tight">
                   {property.title}
                 </DialogTitle>
               </DialogHeader>
 
               {/* Price and Location */}
               <div className="mb-6">
-                <p className="mb-2 font-[family-name:var(--font-playfair)] text-4xl font-bold text-foreground">
+                <p className="mb-2 font-serif text-4xl font-semibold tabular-nums text-foreground">
                   {formatPrice(property.price)}
                 </p>
                 <p className="flex items-center gap-2 text-muted-foreground">
@@ -144,14 +153,14 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                   <div className="flex items-center justify-center gap-2 text-muted-foreground">
                     <Bed className="h-5 w-5" />
                   </div>
-                  <p className="mt-1 text-2xl font-bold">{property.bedrooms ?? '—'}</p>
+                  <p className="mt-1 text-2xl font-bold">{property.bedrooms ?? '-'}</p>
                   <p className="text-xs text-muted-foreground">{'Habitaciones'}</p>
                 </div>
                 <div className="text-center">
                   <div className="flex items-center justify-center gap-2 text-muted-foreground">
                     <Bath className="h-5 w-5" />
                   </div>
-                  <p className="mt-1 text-2xl font-bold">{property.bathrooms ?? '—'}</p>
+                  <p className="mt-1 text-2xl font-bold">{property.bathrooms ?? '-'}</p>
                   <p className="text-xs text-muted-foreground">{'Baños'}</p>
                 </div>
                 <div className="text-center">
@@ -270,7 +279,7 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                 className="w-full"
                 asChild
               >
-                <a href={`https://wa.me/593999467091?text=Hola, me interesa la propiedad: ${property.title}`} target="_blank" rel="noopener noreferrer">
+                <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title}`)}`} target="_blank" rel="noopener noreferrer">
                   {'Contactar por WhatsApp'}
                 </a>
               </Button>

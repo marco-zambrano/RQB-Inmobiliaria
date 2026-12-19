@@ -31,14 +31,14 @@ export function HeroSection() {
             alt="RQB-593 Inmobiliaria Logo"
             width={120}
             height={120}
-            className="rounded-lg shadow-lg"
+            className="rounded-lg shadow-md"
           />
         </div>
         
-        <h1 className="mb-4 text-5xl font-bold tracking-tight md:text-7xl">
+        <h1 className="mb-4 text-5xl font-semibold md:text-7xl">
           RQB-593
         </h1>
-        <p className="mb-2 max-w-2xl text-xl md:text-2xl text-balance">
+        <p className="mb-3 max-w-2xl text-xl font-light md:text-2xl text-balance">
           {'Encontramos la propiedad perfecta para tu estilo de vida'}
         </p>
         <p className="mb-2 text-lg text-white/90 md:text-xl">
@@ -70,13 +70,13 @@ export function HeroSection() {
 
         <button
           onClick={scrollToProperties}
-          className="absolute bottom-2 flex flex-col items-center gap-2 transition-transform hover:scale-105"
-          aria-label="Scroll to properties"
+          className="absolute bottom-4 flex flex-col items-center gap-2 rounded-md p-2 text-white/90 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label="Ir a las propiedades"
         >
-          <span className="text-sm uppercase tracking-wider">
+          <span className="text-xs font-medium uppercase tracking-[0.15em]">
             {'Conoce nuestras propiedades'}
           </span>
-          <ChevronDown className="h-8 w-8 animate-bounce" />
+          <ChevronDown className="h-7 w-7 motion-safe:animate-bounce" aria-hidden="true" />
         </button>
       </div>
     </section>
