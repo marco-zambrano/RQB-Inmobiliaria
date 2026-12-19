@@ -51,7 +51,7 @@ export function HeroSection() {
         <div className="flex flex-col gap-4 sm:flex-row">
           <Button 
             size="lg" 
-            className="bg-white text-foreground hover:bg-white/90"
+            className="bg-white text-foreground duration-300 hover:bg-white/85"
             onClick={scrollToProperties}
           >
             {'Ver Propiedades'}
@@ -59,7 +59,7 @@ export function HeroSection() {
           <Button 
             size="lg" 
             variant="outline" 
-            className="border-white bg-transparent text-white hover:bg-white/10"
+            className="border-white/80 bg-transparent text-white duration-300 hover:border-white hover:bg-white/15 hover:text-white"
             asChild
           >
             <a href="https://wa.me/593999467091" target="_blank" rel="noopener noreferrer">

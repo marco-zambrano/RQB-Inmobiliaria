@@ -67,13 +67,14 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
     casa: 'Casa',
     local: 'Local',
     terreno: 'Terreno',
-    casaRentera: 'Casa Rentera',
+    'casa rentera': 'Casa Rentera',
+    casarentera: 'Casa Rentera',
   }
   const typeLabel = property.property_type ? typeLabelMap[property.property_type.toLowerCase()] || property.property_type : 'Propiedad'
 
   return (
     <Card 
-      className="group overflow-hidden transition-shadow duration-300 hover:shadow-md"
+      className="group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-md"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {/* type pill */}
@@ -131,16 +132,16 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
         )}
       </div>
 
-      <CardContent className="p-6">
+      <CardContent className="flex flex-1 flex-col p-5">
         <div className="mb-3">
-          <p className="mb-1 font-serif text-2xl font-medium leading-tight text-foreground">{property.title}</p>
-          <p className="mb-2 font-serif text-3xl font-semibold tabular-nums text-foreground">
+          <p className="mb-1 font-serif text-xl font-medium leading-snug text-foreground">{property.title}</p>
+          <p className="mb-1.5 font-serif text-2xl font-semibold tabular-nums text-foreground">
             {formatPrice(property.price)}
           </p>
-          <p className="text-sm text-muted-foreground">{`${property.address} - ${property.city}`}</p>
+          <p className="text-[13px] leading-snug text-muted-foreground">{`${property.address} - ${property.city}`}</p>
         </div>
 
-        <div className="mb-4 flex gap-4 text-sm text-muted-foreground">
+        <div className="mb-3 flex flex-wrap gap-x-3.5 gap-y-2 text-[13px] text-muted-foreground">
           <div className="flex items-center gap-1">
             <Maximize className="h-4 w-4" />
             <div>
@@ -165,11 +166,11 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
           </div>
         </div>
 
-        <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
+        <p className="mb-4 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground whitespace-pre-line">
           {property.description}
         </p>
 
-        <div className="flex gap-2">
+        <div className="mt-auto flex gap-2">
           <Button onClick={handleViewMore} className="flex-1">
             {'Ver más'}
           </Button>

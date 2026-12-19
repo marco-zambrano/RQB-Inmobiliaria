@@ -31,7 +31,7 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
     return result
   }, [properties])
   const [currentPage, setCurrentPage] = useState(1)
-  const propertiesPerPage = 6
+  const propertiesPerPage = 8
   const gridRef = useRef<HTMLDivElement>(null)
   const scrollOnPageChange = useRef(false)
 
@@ -120,7 +120,7 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
             </p>
           )}
 
-          <div ref={gridRef} className="mt-12 grid scroll-mt-8 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div ref={gridRef} className="mt-10 grid scroll-mt-8 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {currentProperties.map((property) => (
               <PropertyCard
                 key={property.id}

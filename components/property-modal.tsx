@@ -5,7 +5,7 @@ import type { Property } from '@/types/property'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Bed, Bath, Maximize, MapPin, Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { Bed, Bath, Maximize, MapPin, Calendar, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
 import Image from 'next/image'
 import { ScrollArea } from '@/components/ui/scroll-area'
 
@@ -273,16 +273,26 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                 )}
               </div>
 
-              {/* WhatsApp Button */}
-              <Button 
-                size="lg" 
-                className="w-full"
-                asChild
-              >
-                <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title}`)}`} target="_blank" rel="noopener noreferrer">
-                  {'Contactar por WhatsApp'}
-                </a>
-              </Button>
+              {/* Contacto: bloque con contexto en vez de un botón suelto a todo el ancho */}
+              <div className="flex flex-col gap-5 rounded-lg border bg-secondary/40 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h3 className="text-xl font-semibold">{'¿Te interesa esta propiedad?'}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground text-balance">
+                    {'Escríbenos por WhatsApp para recibir más información o coordinar una visita.'}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+                  <p className="font-serif text-2xl font-semibold tabular-nums sm:text-right">
+                    {formatPrice(property.price)}
+                  </p>
+                  <Button size="lg" className="gap-2 px-6" asChild>
+                    <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title}`)}`} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      {'Contactar por WhatsApp'}
+                    </a>
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </ScrollArea>
