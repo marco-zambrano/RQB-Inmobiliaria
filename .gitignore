@@ -28,3 +28,5 @@ coverage/
 !public/property-1.jpg
 !public/property-2.jpg
 !public/property-3.jpg
+.vercel
+.env*
