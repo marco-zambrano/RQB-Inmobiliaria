@@ -30,3 +30,5 @@ coverage/
 !public/property-3.jpg
 .vercel
 .env*
+
+!.env.example

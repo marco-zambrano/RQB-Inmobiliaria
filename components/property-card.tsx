@@ -97,7 +97,7 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
           </div>
         )}
         {imagesCount > 1 && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
             <Button
               size="icon"
               variant="secondary"
@@ -179,7 +179,7 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
             className="flex-1"
             asChild
           >
-            <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title}`)}`} target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title ?? `${property.address} - ${property.city}`}`)}`} target="_blank" rel="noopener noreferrer">
               {'WhatsApp'}
             </a>
           </Button>

@@ -286,7 +286,7 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
                     {formatPrice(property.price)}
                   </p>
                   <Button size="lg" className="gap-2 px-6" asChild>
-                    <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title}`)}`} target="_blank" rel="noopener noreferrer">
+                    <a href={`https://wa.me/593999467091?text=${encodeURIComponent(`Hola, me interesa la propiedad: ${property.title ?? `${property.address} - ${property.city}`}`)}`} target="_blank" rel="noopener noreferrer">
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       {'Contactar por WhatsApp'}
                     </a>

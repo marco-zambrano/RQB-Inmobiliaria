@@ -8,7 +8,7 @@ import type { Property } from '@/types/property'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-async function fetchProperties(): Promise<Property[]> {
+async function fetchProperties(): Promise<{ properties: Property[]; error: boolean }> {
   try {
     const { data, error } = await supabase
       .from('properties')
@@ -22,24 +22,25 @@ async function fetchProperties(): Promise<Property[]> {
 
     if (error) throw error
 
-    return (data ?? []).map((p) => ({
+    const properties = (data ?? []).map((p) => ({
       ...p,
       images: (p.property_images ?? []).map((i: any) => i.image_url),
       videos: (p.property_videos ?? []).map((v: any) => v.video_url),
     }))
+    return { properties, error: false }
   } catch (e) {
     console.error('Error fetching properties:', e)
-    return []
+    return { properties: [], error: true }
   }
 }
 
 export default async function Page() {
-  const properties = await fetchProperties()
+  const { properties, error } = await fetchProperties()
 
   return (
     <main className="min-h-screen">
       <HeroSection />
-      <PropertiesSection properties={properties} />
+      <PropertiesSection properties={properties} loadError={error} />
       <ContactSection />
       <Footer />
     </main>

@@ -14,7 +14,7 @@ import {
   PaginationPrevious,
 } from '@/components/ui/pagination'
 
-export function PropertiesSection({ properties }: { properties?: Property[] }) {
+export function PropertiesSection({ properties, loadError = false }: { properties?: Property[]; loadError?: boolean }) {
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null)
   const [filters, setFilters] = useState({
     minPrice: '',
@@ -74,7 +74,10 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
 
     // Filter by property type
     if (filters.propertyType !== 'all') {
-      result = result.filter(p => p.property_type === filters.propertyType)
+      // El tipo puede venir guardado como 'Casa', 'casaRentera' o 'casa rentera'.
+      const normalizeType = (t?: string | null) => (t ?? '').toLowerCase().replace(/\s+/g, '')
+      const wanted = normalizeType(filters.propertyType)
+      result = result.filter(p => normalizeType(p.property_type) === wanted)
     }
 
     // Filter by province/canton
@@ -114,7 +117,9 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
 
           {currentProperties.length === 0 && (
             <p className="mt-16 text-center text-muted-foreground">
-              {initial.length === 0
+              {loadError
+                ? 'No pudimos cargar las propiedades en este momento. Intenta de nuevo más tarde o escríbenos por WhatsApp.'
+                : initial.length === 0
                 ? 'Pronto publicaremos nuevas propiedades. Escríbenos por WhatsApp para conocer lo disponible.'
                 : 'No hay propiedades con estos filtros. Prueba ampliando el rango de precio o la ubicación.'}
             </p>
@@ -138,6 +143,8 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
                     <PaginationPrevious
                       href="#properties"
                       aria-label="Página anterior"
+                      aria-disabled={currentPage === 1}
+                      tabIndex={currentPage === 1 ? -1 : undefined}
                       onClick={(e) => { e.preventDefault(); goToPage(currentPage - 1) }}
                       className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
                     >
@@ -161,6 +168,8 @@ export function PropertiesSection({ properties }: { properties?: Property[] }) {
                     <PaginationNext
                       href="#properties"
                       aria-label="Página siguiente"
+                      aria-disabled={currentPage === totalPages}
+                      tabIndex={currentPage === totalPages ? -1 : undefined}
                       onClick={(e) => { e.preventDefault(); goToPage(currentPage + 1) }}
                       className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
                     >
