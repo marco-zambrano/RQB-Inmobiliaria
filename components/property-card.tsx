@@ -5,7 +5,7 @@ import type { Property } from '@/types/property'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Bed, Bath, Maximize, ChevronLeft, ChevronRight, Heart } from 'lucide-react'
-import Image from 'next/image'
+import { GalleryImage } from '@/components/gallery-image'
 import { supabase } from '@/lib/supabaseClient'
 
 interface PropertyCardProps {
@@ -15,6 +15,8 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  // Las fotos vecinas se descargan solo cuando alguien se acerca a la galería.
+  const [preloadImages, setPreloadImages] = useState(false)
 
   const incrementInterest = async (propertyId: string) => {
     try {
@@ -76,17 +78,23 @@ export function PropertyCard({ property, onViewMore }: PropertyCardProps) {
     <Card 
       className="group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-md"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+      <div
+        className="relative aspect-[4/3] overflow-hidden bg-muted"
+        onPointerEnter={() => setPreloadImages(true)}
+        onFocus={() => setPreloadImages(true)}
+      >
         {/* type pill */}
         <span className="absolute top-3 left-3 z-10 rounded-full bg-primary/90 px-2.5 py-1 text-xs font-semibold text-primary-foreground">
           {typeLabel}
         </span>
         {imagesCount > 0 ? (
-          <Image
-            src={images[currentImageIndex]}
+          <GalleryImage
+            images={images}
+            index={currentImageIndex}
             alt={property.title ?? 'Propiedad'}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(min-width: 1280px) 310px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            preload={preloadImages}
+            className="transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex items-center justify-center h-full text-muted-foreground">

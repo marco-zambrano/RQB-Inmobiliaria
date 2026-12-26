@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Bed, Bath, Maximize, MapPin, Calendar, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
-import Image from 'next/image'
+import { GalleryImage } from '@/components/gallery-image'
 import { ScrollArea } from '@/components/ui/scroll-area'
 
 interface PropertyModalProps {
@@ -71,11 +71,12 @@ export function PropertyModal({ property, open, onOpenChange }: PropertyModalPro
             {/* Image Gallery */}
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               {imagesCount > 0 ? (
-                <Image
-                  src={images[currentImageIndex]}
+                <GalleryImage
+                  images={images}
+                  index={currentImageIndex}
                   alt={property.title ?? 'Propiedad'}
-                  fill
-                  className="object-cover"
+                  sizes="(min-width: 896px) 896px, 100vw"
+                  preload
                 />
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
