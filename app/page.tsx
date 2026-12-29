@@ -12,8 +12,11 @@ async function fetchProperties(): Promise<{ properties: Property[]; error: boole
   try {
     const { data, error } = await supabase
       .from('properties')
+      // Columnas explícitas: con * llegarían al navegador datos internos como property_owner.
       .select(`
-        *,
+        id, title, price, address, city, province, property_type,
+        sqm_total, sqm_built, bedrooms, bathrooms, antiquity_years,
+        description, features, map_url,
         property_images(property_id, image_url),
         property_videos(property_id, video_url)
       `)
