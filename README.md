@@ -1,58 +1,66 @@
-# RQB 593 - Bienes Raíces Premium
+# RQB 593: sitio de la inmobiliaria
 
-Landing page para inmobiliaria RQB 593, construido con Next.js 16, TypeScript y TailwindCSS.
+![Portada de RQB-593 con fotos de propiedades recortadas en forma de casas](docs/portada.webp)
 
-## Tecnologías
+Sitio público de RQB 593, que compra y vende casas, terrenos y departamentos en Manabí, Ecuador. Muestra el catálogo que el agente publica desde el [panel de administración](https://github.com/marco-zambrano/RQB-Inmobiliaria-Admin).
 
-- **Next.js 16.1.6** - Framework React con App Router
-- **TypeScript** - Tipado estático
-- **TailwindCSS** - Framework de estilos
-- **Supabase** - Base de datos y autenticación
-- **Radix UI** - Componentes accesibles
+**En línea:** [rqb-593.com](https://rqb-593.com)
 
-## Configuración para Producción
+## Qué hace
 
-### Variables de Entorno
-Copia `.env.example` a `.env.local` y configura:
+- Catálogo con filtros por tipo, precio, habitaciones, provincia y cantón, y con paginación.
+- Ficha de cada propiedad con galería, videos, medidas, características y mapa.
+- Contacto por WhatsApp con el nombre de la propiedad ya escrito.
+- Lee el catálogo en el servidor en cada visita y no muestra lo vendido: lo que se guarda en el panel aparece sin volver a desplegar.
+- Datos estructurados de schema.org, `sitemap.xml` y `robots.txt` para los buscadores.
+
+## Stack
+
+| Capa | Tecnología |
+| --- | --- |
+| Framework | Next.js 16 (App Router) y React 19 |
+| Lenguaje | TypeScript |
+| Estilos | Tailwind CSS 3 y componentes Radix UI |
+| Datos | Supabase: PostgreSQL y Storage |
+
+## Ejecutar en local
+
+Requiere [Bun](https://bun.sh), Node.js 20.9 o superior y un proyecto de Supabase con las tablas `properties`, `property_images` y `property_videos`.
+
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=tu_url_de_supabase
-NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_clave_anonima_de_supabase
+cp .env.example .env.local   # completa las dos variables de Supabase
+bun install
+bun run dev                  # http://localhost:3001
 ```
 
-### Instalación y Build
+Para producción:
+
 ```bash
-# Instalar dependencias
-npm install
-# o
-pnpm install
-
-# Build para producción
-npm run build
-
-# Iniciar servidor de producción
-npm start
+bun run build
+bun run start                # http://localhost:3000
 ```
 
-## Consideraciones de Seguridad
+### Variables de entorno
 
-- Las variables de entorno con `NEXT_PUBLIC_` son accesibles desde el cliente
-- Configura Row Level Security (RLS) en Supabase
-- Revisa los permisos de las claves anónimas
+| Variable | Uso |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto de Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública (`anon`) |
+| `NEXT_PUBLIC_HERO_IMAGE_URL` | Opcional: imagen de la portada |
+| `NEXT_PUBLIC_LOGO_URL` | Opcional: logo |
+| `GOOGLE_SITE_VERIFICATION` | Opcional: verificación de Google Search Console |
 
-## Deploy
+Las variables `NEXT_PUBLIC_` llegan al navegador. La clave `anon` es pública por diseño, así que los permisos dependen de Row Level Security y de las columnas que ese rol pueda leer en Supabase.
 
-El proyecto está listo para deploy en plataformas como:
-- Vercel
-- Netlify
-- Railway
-- Cualquier plataforma compatible con Next.js
-
-## Estructura del Proyecto
+## Estructura
 
 ```
-├── app/              # App Router de Next.js
-├── components/       # Componentes React reutilizables
-├── lib/             # Utilidades y configuraciones
-├── public/          # Archivos estáticos
-└── styles/          # Estilos globales
+app/              página, estilos, sitemap y /api/keep-alive
+components/       secciones, tarjetas, filtros y ficha de la propiedad
+components/ui/    componentes base sobre Radix UI
+hooks/            hooks de interfaz
+lib/              cliente de Supabase, provincias y cantones, utilidades
+types/            tipos de las propiedades
 ```
+
+`/api/keep-alive` hace una consulta mínima para que el proyecto de Supabase no se pause por inactividad.
